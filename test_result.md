@@ -107,51 +107,63 @@ user_problem_statement: "Sistema de Gestão de RACs (Requisitos de Atividades Cr
 backend:
   - task: "API Dashboard com estatísticas RACs"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implementado endpoint /api/dashboard que calcula estatísticas de RACs (válidos, vencendo, vencidos) e RACs vencendo nos próximos 7 dias"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTADO: GET /api/dashboard retorna todas as estatísticas corretas (total_colaboradores, total_racs, racs_validos, racs_vencendo, racs_vencidos, racs_proximos_7_dias). Cálculos matemáticos validados e tipos de dados corretos. API funcionando perfeitamente."
 
   - task: "CRUD Colaboradores"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implementados endpoints: POST /api/colaboradores, GET /api/colaboradores, GET /api/colaboradores/{id}, DELETE /api/colaboradores/{id}"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTADO: Todos os endpoints CRUD funcionando. POST cria colaboradores com UUID válido, GET lista todos, GET/{id} retorna específico, DELETE remove colaborador e seus RACs (cascade). Validação 404 para IDs inexistentes funcionando. Testado com dados realistas (João Silva Santos, Maria Oliveira Costa)."
 
   - task: "CRUD RACs com cálculo automático de status"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implementados endpoints: POST /api/racs, GET /api/racs, GET /api/racs/colaborador/{id}, PUT /api/racs/{id}, DELETE /api/racs/{id}. Status calculado automaticamente baseado na data de vencimento"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTADO: Todos os endpoints CRUD funcionando perfeitamente. Cálculo automático de status validado: 'valido' (>30 dias), 'vencendo' (≤30 dias), 'vencido' (<0 dias). PUT recalcula status automaticamente. Validação de colaborador_id inexistente retorna 404. Testado com categorias reais (NR-35, NR-33, PRO-SOL-001)."
 
   - task: "MongoDB Models com UUID"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Models Colaborador e RAC criados com UUID ao invés de ObjectID para facilitar serialização JSON"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTADO: UUIDs sendo gerados corretamente no formato padrão (36 caracteres). Serialização JSON funcionando sem problemas. Models Colaborador e RAC validados com dados reais."
 
 frontend:
   - task: "Dashboard Principal com Cards Estatísticas"
